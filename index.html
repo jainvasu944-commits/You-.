@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pihu Ji 🌸</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#6a11cb,#2575fc);
+color:white;
+overflow-x:hidden;
+transition:0.5s;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:15px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+text-align:center;
+z-index:999;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+font-weight:bold;
+}
+
+section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:90px 20px;
+}
+
+.glass{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(20px);
+padding:30px;
+border-radius:25px;
+max-width:850px;
+width:100%;
+text-align:center;
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+button{
+padding:12px 22px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+margin-top:15px;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+padding:15px;
+border-radius:15px;
+margin:10px;
+}
+
+#typing{
+font-size:22px;
+font-weight:bold;
+min-height:60px;
+}
+
+.flower{
+position:fixed;
+top:-50px;
+font-size:25px;
+animation:fall linear infinite;
+pointer-events:none;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px);}
+100%{transform:translateY(120vh);}
+}
+
+.dark{
+background:#111 !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#counter">Counter</a>
+<a href="#message">Message</a>
+<a href="#special">Special</a>
+<a href="#quiz">Quiz</a>
+<a href="#certificate">Certificate</a>
+<a href="#music">Music</a>
+<a href="#final">Final</a>
+</nav>
+
+<div id="flowers"></div>
+
+<section id="home">
+
+<div class="glass">
+
+<h1>🌸 Welcome Pihu Ji 🌸</h1>
+
+<h2>Sorry Pihu Ji, I don't have your photo ❤️</h2>
+
+<br>
+
+<p id="typing"></p>
+
+<br>
+
+<p>
+📅 We Started Talking On
+<br><br>
+<b>March 15, 2026</b>
+</p>
+
+<button onclick="launchConfetti()">
+🎉 Celebration
+</button>
+
+</div>
+
+</section>
+<section id="counter">
+
+<div class="glass">
+
+<h1>⏳ Time Since March 15, 2026</h1>
+
+<h2 id="days"></h2>
+<h2 id="hours"></h2>
+<h2 id="minutes"></h2>
+<h2 id="seconds"></h2>
+
+</div>
+
+</section>
+
+<section id="message">
+
+<div class="glass">
+
+<h1>💌 Message For Pihu Ji</h1>
+
+<p>
+Thank you for all the conversations,
+memories, smiles and moments.
+</p>
+
+<p>
+I hope your life is filled with
+happiness, success and peace.
+</p>
+
+<p>
+🌸🌷✨
+</p>
+
+<button onclick="openLetter()">
+💌 Open Secret Letter
+</button>
+
+<div id="letter"
+style="
+display:none;
+padding:20px;
+border-radius:15px;
+background:rgba(255,255,255,0.15);
+margin-top:20px;
+">
+
+<p>
+🌸 Dear Pihu Ji,
+</p>
+
+<p>
+Thank you for being part of my memories.
+</p>
+
+<p>
+I wish you happiness,
+success,
+peace,
+and lots of reasons to smile.
+</p>
+
+<p>
+✨
+</p>
+
+</div>
+
+</div>
+
+</section>
+<section id="certificate"><div class="glass certificate"><h1>🏆 Certificate Of Appreciation</h1><br><h2>Pihu Ji</h2><br><p>For being a wonderful person
+and spreading positivity.
+
+🌸✨❤️
+
+</p></div></section><section id="music"><div class="glass"><h1>🎵 Music Corner</h1><p>Now Playing:
+Bulleya 🎶
+
+</p><br><audio controls><source
+src="bulleya.mp3"
+type="audio/mpeg">
+
+</audio><br><br>
+
+<button onclick="playMusic()">▶ Play Music
+
+</button></div></section><section id="final"><div class="glass"><h1>🎊 Thank You Pihu Ji 🎊</h1><br><p>May your future be filled with:
+
+🌸 Happiness
+
+✨ Success
+
+🍀 Good Health
+
+❤️ Beautiful Memories
+
+🌷 Endless Smiles
+
+</p><br><button onclick="fireworks()">🎆 Fireworks
+
+</button><button onclick="launchConfetti()">🎉 Confetti
+
+</button><br><br>
+
+<canvas
+id="fireworks"
+width="700"
+height="300">
+</canvas>
+
+</div></section><script>
+
+/* =====================
+Typing Animation
+===================== */
+
+const text =
+"A special website made especially for Pihu Ji 🌸";
+
+let i = 0;
+
+function typeWriter(){
+
+if(i < text.length){
+
+document
+.getElementById("typing")
+.innerHTML +=
+text.charAt(i);
+
+i++;
+
+setTimeout(
+typeWriter,
+80
+);
+
+}
+
+}
+
+typeWriter();
+
+
+/* =====================
+Counter
+===================== */
+
+const startDate =
+new Date(
+"March 15, 2026 00:00:00"
+);
+
+function updateCounter(){
+
+const now =
+new Date();
+
+const diff =
+now - startDate;
+
+document
+.getElementById("days")
+.innerHTML =
+"📅 " +
+Math.floor(
+diff/(1000*60*60*24)
+)
++
+" Days";
+
+document
+.getElementById("hours")
+.innerHTML =
+"🕒 " +
+Math.floor(
+diff/(1000*60*60)
+)
++
+" Hours";
+
+document
+.getElementById("minutes")
+.innerHTML =
+"⏰ " +
+Math.floor(
+diff/(1000*60)
+)
++
+" Minutes";
+
+document
+.getElementById("seconds")
+.innerHTML =
+"⚡ " +
+Math.floor(
+diff/1000
+)
++
+" Seconds";
+
+}
+
+updateCounter();
+
+setInterval(
+updateCounter,
+1000
+);
+
+
+/* =====================
+Secret Letter
+===================== */
+
+function openLetter(){
+
+document
+.getElementById("letter")
+.style.display =
+"block";
+
+}
+
+
+/* =====================
+Quiz
+===================== */
+
+function correct(){
+
+alert(
+"🎉 Correct! Pihu Ji is awesome!"
+);
+
+}
+
+
+/* =====================
+Surprise Message
+===================== */
+
+function showWish(){
+
+const wishes = [
+
+"🌸 Keep smiling!",
+
+"✨ Wishing you happiness!",
+
+"🍀 Good luck!",
+
+"💖 You are appreciated!",
+
+"🌷 Have a wonderful day!"
+
+];
+
+document
+.getElementById("wish")
+.innerHTML =
+
+wishes[
+Math.floor(
+Math.random()*
+wishes.length
+)
+];
+
+}
+
+
+/* =====================
+Gift Box
+===================== */
+
+function openGift(){
+
+const gifts = [
+
+"🌸 Virtual Flower",
+
+"✨ Lucky Star",
+
+"🍀 Good Luck",
+
+"❤️ Smile",
+
+"🌷 Good Wishes"
+
+];
+
+document
+.getElementById("giftMessage")
+.innerHTML =
+
+gifts[
+Math.floor(
+Math.random()*
+gifts.length
+)
+];
+
+}
+
+
+/* =====================
+Friendship Meter
+===================== */
+
+let meter = 0;
+
+function animateMeter(){
+
+if(meter <= 100){
+
+document
+.getElementById("meterBar")
+.style.width =
+meter + "%";
+
+document
+.getElementById("meterText")
+.innerHTML =
+meter + "%";
+
+meter++;
+
+setTimeout(
+animateMeter,
+30
+);
+
+}
+
+}
+
+animateMeter();
+
+
+/* =====================
+Confetti
+===================== */
+
+function launchConfetti(){
+
+for(let i=0;i<100;i++){
+
+let e =
+document.createElement(
+"div"
+);
+
+e.innerHTML =
+"🎉";
+
+e.style.position =
+"fixed";
+
+e.style.left =
+Math.random()*100
++
+"vw";
+
+e.style.top =
+"-20px";
+
+e.style.fontSize =
+"22px";
+
+e.style.transition =
+"4s linear";
+
+document.body
+.appendChild(e);
+
+setTimeout(()=>{
+
+e.style.transform =
+"translateY(120vh)";
+
+},50);
+
+setTimeout(()=>{
+
+e.remove();
+
+},4500);
+
+}
+
+}
+
+
+/* =====================
+Fireworks
+===================== */
+
+function fireworks(){
+
+const canvas =
+document
+.getElementById(
+"fireworks"
+);
+
+const ctx =
+canvas.getContext(
+"2d"
+);
+
+ctx.clearRect(
+0,
+0,
+canvas.width,
+canvas.height
+);
+
+for(let i=0;i<80;i++){
+
+ctx.beginPath();
+
+ctx.arc(
+
+Math.random()
+*
+canvas.width,
+
+Math.random()
+*
+canvas.height,
+
+3 +
+Math.random()*5,
+
+0,
+
+Math.PI*2
+
+);
+
+ctx.fillStyle =
+"hsl(" +
+Math.random()*360 +
+",100%,60%)";
+
+ctx.fill();
+
+}
+
+}
+
+
+/* =====================
+Music
+===================== */
+
+function playMusic(){
+
+document
+.querySelector(
+"audio"
+)
+.play();
+
+}
+
+
+/* =====================
+Flowers
+===================== */
+
+const flowers =
+["🌸","🌷","✨","❤️"];
+
+for(let i=0;i<30;i++){
+
+let flower =
+document.createElement(
+"div"
+);
+
+flower.className =
+"flower";
+
+flower.innerHTML =
+
+flowers[
+Math.floor(
+Math.random()*4
+)
+];
+
+flower.style.left =
+Math.random()*100
++
+"vw";
+
+flower.style.animationDuration =
+(8+
+Math.random()*10)
++
+"s";
+
+document
+.getElementById(
+"flowers"
+)
+.appendChild(
+flower
+);
+
+}
+
+</script></body>
+</html>
